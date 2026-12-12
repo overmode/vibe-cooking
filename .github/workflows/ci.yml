@@ -21,6 +21,9 @@ jobs:
       # to satisfy the strict env() in prisma.config.ts without a live database.
       DATABASE_URL: postgresql://user:pass@localhost:5432/db
       DIRECT_URL: postgresql://user:pass@localhost:5432/db
+      # The MCP routes read these at build time; placeholders are enough.
+      WORKOS_AUTHKIT_DOMAIN: https://example.authkit.app
+      MCP_RESOURCE_URL: http://localhost:3000/api/mcp
     steps:
       - uses: actions/checkout@v4
 

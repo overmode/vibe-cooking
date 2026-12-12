@@ -60,16 +60,27 @@ A layered architecture keeps concerns separate:
 - **Vercel AI SDK** for the assistant
 - **Radix UI** + **Tailwind CSS**
 
+## Where things run
+
+| Piece               | Provider                                                             | Where to look                                                 |
+| ------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Live app            | https://app.vibe-cooking.fr                                          |                                                               |
+| Hosting             | **Vercel**, project `vibe-cooking` (team `lucas-massemins-projects`) | Deploys on every push to `main`; holds the production secrets |
+| Login               | **WorkOS AuthKit**, separate development and production environments | dashboard.workos.com                                          |
+| Production database | **Neon** Postgres (AWS `us-east-1`)                                  | console.neon.tech                                             |
+| AI                  | **OpenAI** API                                                       | platform.openai.com                                           |
+| Code and CI         | **GitHub** `overmode/vibe-cooking` (`.github/workflows/ci.yml`)      |                                                               |
+
+Required settings are listed in [`.env.example`](.env.example). Their production values live in the Vercel project's environment variables.
+
 ## Getting Started
 
 ```bash
 # 1. Install
 npm install
 
-# 2. Configure environment (.env)
-#    DATABASE_URL  — pooled connection used at runtime
-#    DIRECT_URL    — direct connection used by the Prisma CLI / migrations
-#    plus WorkOS AuthKit + AI provider keys
+# 2. Configure environment
+cp .env.example .env   # then fill in the values
 
 # 3. Apply migrations
 npx prisma migrate deploy
