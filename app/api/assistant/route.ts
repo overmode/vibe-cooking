@@ -153,7 +153,7 @@ export async function POST(req: Request) {
   const nonSearchTools = Object.keys(assistantTools) as (keyof typeof tools)[];
 
   const result = streamText({
-    model: openai.responses("gpt-5.4-nano"),
+    model: openai.responses("gpt-6-luna"),
     providerOptions: { openai: { parallelToolCalls: false, store: false } },
     system: compileAssistantPrompt({
       appContext: resolvedAppContext,

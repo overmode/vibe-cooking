@@ -40,7 +40,7 @@ export default async function generateThreadTitle({
 
   try {
     const { output } = await generateText({
-      model: openai("gpt-5.4-nano"),
+      model: openai("gpt-6-luna"),
       providerOptions: { openai: { store: false } },
       output: Output.object({ schema: titleSchema }),
       system: SYSTEM_PROMPT,
