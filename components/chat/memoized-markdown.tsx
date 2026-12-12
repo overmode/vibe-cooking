@@ -38,7 +38,15 @@ MemoizedMarkdownBlock.displayName = "MemoizedMarkdownBlock";
 
 export const MemoizedMarkdown = memo(
   ({ content, id }: { content: string; id: string }) => {
-    const blocks = useMemo(() => parseMarkdownIntoBlocks(content), [content]);
+    // Web-search replies embed citation markers in private-use characters
+    // (\uE200cite…\uE201); drop them, including one still streaming in.
+    const blocks = useMemo(
+      () =>
+        parseMarkdownIntoBlocks(
+          content.replace(/\uE200[^\uE201]*(\uE201|$)/g, "")
+        ),
+      [content]
+    );
 
     return blocks.map((block, index) => (
       <MemoizedMarkdownBlock content={block} key={`${id}-block_${index}`} />

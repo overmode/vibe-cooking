@@ -14,7 +14,7 @@ export default async function transcribeAudio({
   locale: Locale;
 }): Promise<string> {
   const { text } = await transcribe({
-    model: openai.transcription("gpt-4o-mini-transcribe"),
+    model: openai.transcription("gpt-transcribe"),
     audio,
     providerOptions: { openai: { language: locale } },
   });
