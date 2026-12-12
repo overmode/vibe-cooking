@@ -20,6 +20,8 @@ export function ChatMessagesDisplay({
   isWaiting,
 }: ChatMessagesDisplayProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  // The assistant's reply row shows its own dots; avoid a second placeholder.
+  const showWaiting = isWaiting && messages.at(-1)?.role !== "assistant";
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView();
@@ -32,7 +34,7 @@ export function ChatMessagesDisplay({
           <ChatMessage key={message.id} message={message} />
         ))}
 
-        {isWaiting && (
+        {showWaiting && (
           <div className="flex w-full mt-4">
             <div className="flex w-full items-center gap-3 max-w-[95%]">
               <Avatar className="h-8 w-8 shrink-0 self-center">
